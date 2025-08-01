@@ -29,6 +29,8 @@ const convertI18nForWebExt = (i18n) => {
 
 module.exports = (env, argv) => {
   const baseConfig = BaseConfig(env, argv);
+  const isManifestV3 = env && env.manifestVersion === 'v3';
+  
   return {
     ...baseConfig,
     entry: {
@@ -60,15 +62,16 @@ module.exports = (env, argv) => {
             from: './res/webext/app.html',
             to: '..'
           },
-          {
+          // Only copy background.html for Manifest V2
+          ...(isManifestV3 ? [] : [{
             from: './res/webext/background.html',
             to: '..'
-          },
+          }]),
           {
             from: './res/webext/images'
           },
           {
-            from: './res/webext/manifest.json',
+            from: isManifestV3 ? './res/webext/manifest-v3.json' : './res/webext/manifest.json',
             to: '../manifest.json',
             transform: (buffer) => {
               // Set version in webext manifest

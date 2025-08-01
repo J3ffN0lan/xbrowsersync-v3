@@ -5,6 +5,8 @@ const TerserPlugin = require('terser-webpack-plugin');
 module.exports = (env, argv) => {
   const devMode = argv.mode === 'development';
   const createBundleReport = false;
+  const isServiceWorker = env && env.target === 'service-worker';
+  
   return {
     devtool: devMode ? 'inline-source-map' : 'source-map',
     externals: ['fs'],
@@ -67,7 +69,8 @@ module.exports = (env, argv) => {
               }
             })
           ],
-          splitChunks: {
+          // Disable code splitting for service workers as they need to be single file
+          splitChunks: isServiceWorker ? false : {
             cacheGroups: {
               vendor: {
                 chunks: 'all',
