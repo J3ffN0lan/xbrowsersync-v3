@@ -1,3 +1,51 @@
+## v1.7.0
+
+### Chrome Extension Manifest V3 Migration
+
+- **BREAKING**: Migrated Chrome extension from Manifest V2 to V3 for Chrome Web Store compliance
+- Complete refactoring of background architecture from AngularJS-based background page to service worker
+- Replaced Angular dependency injection with custom ServiceContainer V3 implementation
+- Migrated from legacy `chrome.extension` APIs to modern `browser.*` APIs using webextension-polyfill
+- Service worker now uses event-driven architecture for improved performance and memory efficiency
+- Background processing now complies with Chrome's service worker lifecycle and resource constraints
+
+### Service Architecture Overhaul
+
+- **LogService V3**: Angular-free logging with browser.storage persistence and queue management
+- **StoreService V3**: Direct browser.storage.local integration replacing complex Angular abstractions
+- **PlatformService V3**: Modern browser API abstraction for cross-platform compatibility
+- **UtilityService V3**: Standalone utility functions for version checking, UUID generation, and text processing
+- **SettingsService V3**: Application configuration management with improved storage integration
+- Singleton ServiceContainer manages service initialization, dependencies, and lifecycle
+- Maintains 100% API compatibility with existing Angular-based message handlers
+
+### Comprehensive Testing Suite
+
+- Added Jest-based testing framework with TypeScript support and browser API mocking
+- **185+ test cases** across 5 test files covering all critical service functionality
+- Unit tests for LogService V3 (42 tests), StoreService V3 (38 tests), PlatformService V3 (45 tests)
+- ServiceContainer V3 tests (35 tests) validating dependency injection and lifecycle management
+- Integration tests (25 tests) validating complete service worker ecosystem
+- Coverage targets: 85% statements, 80% branches, 90% functions, 85% lines
+- Comprehensive browser API mocks using webextension-polyfill for isolated testing
+
+### Development and Build Improvements
+
+- Added Manifest V3 specific build commands: `npm run build:chromium:v3` and `npm run watch:chromium:v3`
+- Enhanced webpack configuration for service worker bundle optimization
+- TypeScript interface-driven development with comprehensive service contracts
+- Promise-based async patterns replacing Angular $q promises
+- Improved error handling and recovery mechanisms throughout service layer
+- Performance monitoring and memory usage tracking for service worker compliance
+
+### Chrome Web Store Compliance
+
+- Updated manifest.json to Manifest V3 specifications (manifest_version: 3)
+- Migrated from `browser_action` to `action` API
+- Service worker replaces background page for improved resource efficiency
+- Complies with Chrome 139+ requirements (June 2025 V2 deprecation timeline)
+- Maintains cross-browser compatibility with Firefox and other WebExtension platforms
+
 ## v1.6.0
 
 ### General improvements

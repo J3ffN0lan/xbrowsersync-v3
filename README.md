@@ -45,6 +45,15 @@ Replace [platform] with the name of the platform to build. The app code will be 
 - chromium
 - firefox
 
+### Manifest V3 Development
+
+For Chrome/Chromium Manifest V3 development (required for Chrome Web Store compliance):
+
+    $ npm run build:chromium:v3
+    $ npm run watch:chromium:v3
+
+The V3 build uses a service worker architecture instead of the legacy background page system.
+
 ### Debugging in Chrome
 
 Once you have built xBrowserSync for Chromium, browse to `chrome://extensions`, enable Developer mode, click "Load unpacked" and browse to `build/chromium` within the xBrowserSync source directory.
@@ -67,6 +76,47 @@ After building, in order to run the app you'll need to execute the relevant [cor
     $ cordova run android --device
 
 Make sure to run the `cordova build` command at least once after running a fresh build so that required gradle files are copied (`cordova run` alone does not copy these files).
+
+## Testing
+
+xBrowserSync includes a comprehensive testing suite for validating the Manifest V3 migration and service architecture.
+
+### Prerequisites
+
+Install test dependencies:
+
+    $ npm install --save-dev jest @types/jest ts-jest jsdom
+
+### Test Commands
+
+    # Run all tests
+    $ npm test
+    
+    # Run tests in watch mode
+    $ npm run test:watch
+    
+    # Run with coverage report
+    $ npm run test:coverage
+    
+    # Run only service tests
+    $ npm run test:services
+    
+    # Run with verbose output
+    $ npm run test:verbose
+
+### Test Coverage
+
+The testing suite provides comprehensive coverage of:
+
+- **LogService V3**: Console logging, storage persistence, error handling
+- **StoreService V3**: Browser storage integration, data validation
+- **PlatformService V3**: Browser APIs, UI management, metadata extraction
+- **ServiceContainer V3**: Dependency injection, lifecycle management
+- **Integration Tests**: Complete service worker ecosystem validation
+
+Coverage targets: 85% statements, 80% branches, 90% functions, 85% lines.
+
+For detailed testing information, see `/src/tests/README.md`.
 
 ## Packaging
 
